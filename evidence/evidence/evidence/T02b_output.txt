@@ -1,0 +1,2 @@
+VALIDATION FAILED:
+ - line 26: empty 'asset'

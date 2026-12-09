@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"24 events accepted; register with LAB-01=8, LAB-02=10, LAB-03=6; owner NOT_SUPPLIED","OK: 24 events -> 3 assets; counts 8/10/6 match my own count",PASS,evidence/T01_output.txt + asset-register.csv
+T02,Missing or empty input,"Header-only file rejected with a clear message; no output file","INPUT REJECTED: No data rows in input; no T02_out.csv created",PASS,tests/T02_empty_input.csv + evidence/T02_output.txt
+T02b,Missing value (blank asset),"Row with empty asset flagged by line number; no output file","VALIDATION FAILED: line 26: empty 'asset'",PASS,tests/T02b_blank_asset.csv + evidence/T02b_output.txt
+T03,Constraint violation,"Duplicate event_id and bad asset format both flagged; no output file","line 26: duplicate event_id EVENT-0001; line 26: asset 'LAB-9' not in LAB-NN format",PASS,tests/T03_violation.csv + evidence/T03_output.txt
